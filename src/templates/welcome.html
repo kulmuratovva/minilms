@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% translate "Welcome" %}{% endblock %}
+{% block body %}
+<div class="public-page">
+  <header class="public-header">
+    <a class="brand" href="{% url 'welcome' %}"><svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg><span>MiniLMS<small>{% translate "Learning platform" %}</small></span></a>
+    {% include 'preferences.html' %}
+  </header>
+  <main class="public-layout" id="content">
+    <section class="welcome-hero">
+      <div class="welcome-copy">
+        <span class="eyebrow">MiniLMS</span>
+        <h1>{% translate "Everything in one place" %}</h1>
+        <p>{% translate "Schedule, attendance, grades, video lessons, assignments and news for students, teachers and managers." %}</p>
+        <a class="button button-large" href="{% url 'login' %}">{% translate "Sign in" %}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="welcome-preview" aria-hidden="true">
+        <div class="preview-card"><svg class="icon"><use href="#i-calendar"/></svg><span>{% translate "Schedule" %}</span><strong>15</strong><small>{% translate "weeks" %}</small></div>
+        <div class="preview-card"><svg class="icon"><use href="#i-grid"/></svg><span>{% translate "Attendance" %}</span><strong>96%</strong></div>
+        <div class="preview-card"><svg class="icon"><use href="#i-trend"/></svg><span>{% translate "GPA trend" %}</span><strong>3.33</strong></div>
+        <div class="preview-card"><svg class="icon"><use href="#i-play"/></svg><span>{% translate "Video lessons" %}</span><strong>4</strong></div>
+      </div>
+    </section>
+    <section class="welcome-features" aria-label="{% translate 'Features' %}">
+      <article><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg><h2>{% translate "For students" %}</h2><p>{% translate "Check in to class, watch lessons, submit assignments and follow your GPA." %}</p></article>
+      <article><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><h2>{% translate "For teachers" %}</h2><p>{% translate "Take attendance, grade 15 weekly lessons, the midterm and the endterm." %}</p></article>
+      <article><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h2>{% translate "For managers" %}</h2><p>{% translate "Publish news and review fluorography certificates in the admin panel." %}</p></article>
+    </section>
+  </main>
+</div>
+{% endblock %}

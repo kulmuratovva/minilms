@@ -1,0 +1,11 @@
+.venv/
+.idea/
+.env
+.postgres/
+__pycache__/
+*.pyc
+.DS_Store
+media/
+output/
+/mini-lms.zip
+submission.zip

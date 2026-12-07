@@ -1,0 +1,21 @@
+{% load i18n l10n %}
+<div class="trend-head">
+  <h2><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>{% translate "GPA trend" %}</h2>
+  {% if trend %}<strong class="trend-value">{{ trend.latest|floatformat:2 }}</strong>{% endif %}
+</div>
+{% if trend %}
+<svg class="trend-chart" viewBox="-26 -28 {{ trend.width|add:52|unlocalize }} {{ trend.height|add:60|unlocalize }}" role="img" aria-label="{% translate 'GPA after each week' %}">
+  <defs><linearGradient id="trend-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="trend-stop-top"/><stop offset="1" class="trend-stop-bottom"/></linearGradient></defs>
+  <path class="trend-area" d="{{ trend.area }}" fill="url(#trend-fill)"/>
+  {% for point in trend.points %}<line class="trend-guide" x1="{{ point.x|unlocalize }}" x2="{{ point.x|unlocalize }}" y1="{{ point.y|unlocalize }}" y2="{{ trend.height|unlocalize }}"/>{% endfor %}
+  <polyline class="trend-line" points="{{ trend.line }}"/>
+  {% for point in trend.points %}
+  <g><circle class="trend-dot" cx="{{ point.x|unlocalize }}" cy="{{ point.y|unlocalize }}" r="5"><title>{% translate "Week" %} {{ point.week }}: {{ point.gpa|floatformat:2 }}</title></circle>
+  <text class="trend-label" x="{{ point.x|unlocalize }}" y="{{ point.y|add:-12|unlocalize }}">{{ point.gpa|floatformat:2 }}</text>
+  <text class="trend-week" x="{{ point.x|unlocalize }}" y="{{ trend.height|add:24|unlocalize }}">{{ point.week }}</text></g>
+  {% endfor %}
+</svg>
+<p class="trend-caption muted">{% translate "Week number below each point. GPA uses weekly lesson, midterm and endterm points recorded so far, weighted by credits." %}</p>
+{% else %}
+<p class="muted trend-empty">{% translate "The GPA trend appears after the first graded lesson." %}</p>
+{% endif %}
